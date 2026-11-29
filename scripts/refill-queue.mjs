@@ -34,8 +34,11 @@ const LOG = path.join(ROOT, 'refill.log');
 const LOCK = path.join(ROOT, '.refill.lock');
 const DESK = path.join(process.env.USERPROFILE || '', 'Desktop', '아비컴퍼니_칼럼보충_실패.txt');
 
-const THRESHOLD = 6;
-const TARGET = 14;
+// 2026-11-26 2주치를 미리 들고 있게 올린다.
+// 평일만 하루 2편이니 2주 = 10일 = 20편이다.
+// 전에 7일치로 돌리다 한도에 걸린 날이 겹치면서 하루 1편으로 떨어진 적이 있다.
+const THRESHOLD = 14;
+const TARGET = 20;
 const MAX_ADD = 6;
 const RETRY = 2;
 const BATCH_TIMEOUT = 30 * 60 * 1000;
