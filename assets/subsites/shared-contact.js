@@ -12,6 +12,6 @@
  if(document.querySelector('.ec-page,.column-board'))return;
  const section=document.createElement('section');section.className='arb-image-feature';
  section.setAttribute('aria-label',data[0]+' 이미지');
- section.innerHTML='<figure><img src="/assets/subsites/'+key+'-hero.png" alt="'+data[0]+' 업종 연출 이미지" width="1672" height="941" loading="lazy"><figcaption>업종 이해를 위한 연출 이미지</figcaption></figure>';
+ section.innerHTML='<figure><img src="/assets/subsites/'+key+'-hero.png" alt="'+data[0]+' 업종 연출 이미지" width="1672" height="941" loading="lazy"></figure>';
  ribbon.after(section);
 })();
