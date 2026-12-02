@@ -1,6 +1,6 @@
 (() => {
  if(document.getElementById('arb-contact-ui'))return;
- const style=document.createElement('link');style.rel='stylesheet';style.href='/assets/subsites/shared-contact.css?v=20261126';document.head.append(style);
+ const style=document.createElement('link');style.rel='stylesheet';style.href='/assets/subsites/shared-contact.css?v=20261202b';document.head.append(style);
  const host=document.createElement('div');host.id='arb-contact-ui';
  host.innerHTML=`<aside class="arb-review" aria-label="홈페이지 제작 고객 후기"><button type="button" aria-label="후기 닫기">×</button><small>홈페이지 제작 고객 후기</small><strong>새로고침 인테리어</strong><p>홈페이지 제작 후 문의량이 늘었다는<br>피드백을 주셨습니다.</p><a href="https://interior-f5.com/" target="_blank" rel="noopener noreferrer">제작 홈페이지 보기 ↗</a></aside><nav class="arb-contact" aria-label="빠른 상담"><a class="arb-call" href="tel:01055010152"><span>전화 상담</span><small>010-5501-0152</small></a><a class="arb-chat" href="https://pf.kakao.com/_wxjxiSX/chat" target="_blank" rel="noopener noreferrer"><span>카카오톡 상담</span><small>프로젝트 문의 ↗</small></a></nav>`;
  document.body.append(host);host.querySelector('button').addEventListener('click',()=>host.querySelector('.arb-review').remove());
@@ -9,8 +9,9 @@
  const labels={interior:['인테리어','시공 사진에 공사 범위와 선택 이유를 함께 설명하세요.','공간 유형·공사 범위·희망 일정을 안내하면 상담을 준비하기 쉽습니다.'],cleaning:['청소','포함 작업과 제외 작업을 공간별로 구분하세요.','공간 규모·현재 상태·희망 일정을 상담 전에 확인하세요.'],demolition:['철거','작업 범위와 현장 확인이 필요한 조건을 구분하세요.','사진만으로 확정하기 어려운 부분은 현장 확인 절차를 안내하세요.'],funeral:['장례식장','이용 상담과 조문객 방문 안내를 구분하세요.','위치·주차·연락처는 모바일 첫 화면에서 찾기 쉽게 보여주세요.'],insurance:['보험','운영 주체와 상담 가능한 범위를 명확히 소개하세요.','상품 관련 문구는 담당 검토 절차를 거친 내용으로 안내하세요.'],shortform:['숏폼','첫 장면에서 고객의 질문과 영상의 주제를 보여주세요.','영상 설명에서 관련 칼럼과 상담 페이지로 연결하세요.']};
  const key=document.body.dataset.site||'shortform',data=labels[key]||labels.shortform;
  const col=document.body.dataset.site?'/column/':'https://shortform.aubcompany.com/column/';
- const section=document.createElement('section');section.className='arb-stories';section.setAttribute('aria-label',data[0]+' 마케팅 카드뉴스');
- const cards=[['홈페이지가 해야 할 일',data[1],'고객이 먼저 확인할 정보'],['문의가 시작되는 지점',data[2],'상담 전 준비할 내용'],['한 편의 칼럼부터', '고객이 반복해서 묻는 질문 하나를 골라, 판단 기준과 준비할 내용을 짧은 문단으로 설명하세요.','읽고 나서 행동할 수 있게']];
- section.innerHTML=`<header><div><span>${data[0]} 홈페이지 & 마케팅</span><h2>고객의 질문에서 시작하는<br>마케팅 이야기</h2></div><p>핵심은 카드로, 자세한 내용은 칼럼으로.</p></header><div class="arb-story-track" tabindex="0" aria-label="옆으로 넘겨 읽는 카드뉴스">${cards.map((c,i)=>`<article class="arb-story"><small>마케팅 노트 ${i+1} / 3</small><h3>${c[0]}</h3><p>${c[1]}</p><div><span>${c[2]}</span><a href="${col}">관련 칼럼 읽기 ↗</a></div></article>`).join('')}</div><footer><span>옆으로 넘겨 읽어보세요</span><div><button type="button" aria-label="이전 카드">←</button><button type="button" aria-label="다음 카드">→</button></div></footer>`;
- ribbon.after(section);const track=section.querySelector('.arb-story-track');section.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>track.scrollBy({left:(i?1:-1)*(track.querySelector('article').getBoundingClientRect().width+20),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})));
+ if(document.querySelector('.ec-page,.column-board'))return;
+ const section=document.createElement('section');section.className='arb-image-feature';
+ section.setAttribute('aria-label',data[0]+' 이미지');
+ section.innerHTML='<figure><img src="/assets/subsites/'+key+'-hero.png" alt="'+data[0]+' 업종 연출 이미지" width="1672" height="941" loading="lazy"><figcaption>업종 이해를 위한 연출 이미지</figcaption></figure>';
+ ribbon.after(section);
 })();
