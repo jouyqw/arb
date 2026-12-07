@@ -1,52 +1,59 @@
 #why { padding-top: 0; }
-.why-story {
-  --scene-height: 100vh;
-  --scene-height: 100svh;
-  display: grid;
-  isolation: isolate;
-  background-color: #080f19;
-  color: white;
-  text-align: center;
-}
-.why-backdrop, .why-lines { grid-area: 1 / 1; }
-.why-backdrop {
-  position: sticky;
-  top: 0;
-  align-self: start;
-  height: var(--scene-height);
-  background: linear-gradient(100deg, #050b15ed, #071221b5 58%, #091322a8),
-              url("../hero/city-poster.webp") center 58% / cover no-repeat;
-}
-.why-lines { position: relative; }
-.why-frame {
+.why-story { background: #070d13; color: white; text-align: center; }
+.why-stage {
   position: relative;
-  display: grid;
-  place-content: center;
-  min-height: var(--scene-height);
-  padding: 112px 22px;
+  isolation: isolate;
+  padding: 72px 22px;
+  background: #070d13;
 }
-#why .why-frame h2, #why .why-frame > p:not(.why-kicker) {
+.why-stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #030609ed 8%, #05090dcf 52%, #05090d98),
+              url("../hero/consultation-scene.webp") 76% center / cover no-repeat;
+}
+#why .why-kicker {
+  margin: 0;
+  color: #69baff;
+  font-size: clamp(16px, 1.5vw, 21px);
+  line-height: 1.4;
+  letter-spacing: -.035em;
+}
+.why-lines { display: grid; gap: 42px; margin-top: 44px; }
+.why-lines > p {
   margin: 0;
   color: white;
-  font-size: clamp(32px, 5.4vw, 80px);
+  font-size: clamp(30px, 5.4vw, 78px);
+  line-height: 1.22;
   font-weight: 750;
   letter-spacing: -.055em;
-  line-height: 1.22;
   word-break: keep-all;
 }
-.why-kicker {
-  position: absolute;
-  inset: max(100px, 20%) 0 auto;
-  margin: 0;
-  color: #94ceff;
-  font-size: clamp(15px, 1.4vw, 20px);
-  font-weight: 650;
-}
-@media (prefers-reduced-motion: reduce), (max-height: 450px) {
-  .why-backdrop { position: static; align-self: stretch; height: auto; }
-  .why-lines { padding: 64px 0; }
-  .why-frame { min-height: 0; padding: 24px 20px; }
-  .why-kicker { position: static; margin-bottom: 20px; }
+@media (min-height: 451px) and (prefers-reduced-motion: no-preference) {
+  .why-story.is-pinned { height: 290vh; height: 290svh; }
+  .is-pinned .why-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: clip;
+    padding: 0;
+  }
+  #why .is-pinned .why-kicker {
+    position: absolute;
+    inset: max(98px, 18%) 16px auto;
+  }
+  .is-pinned .why-lines {
+    position: absolute;
+    inset: 27% 18px 19%;
+    display: grid;
+    place-items: center;
+    margin: 0;
+  }
+  .is-pinned .why-lines > p { grid-area: 1 / 1; }
+  .is-pinned .why-lines > p:not(:first-child) { opacity: 0; }
 }
 #medical-check { background: #edf4ef; color: #183a31; padding: clamp(64px, 8vw, 120px) 0; }
 #medical-check h2 { margin: 16px 0 20px; line-height: 1.18; word-break: keep-all; }
