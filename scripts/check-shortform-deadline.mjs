@@ -1,0 +1,2 @@
+import assert from 'node:assert/strict';import {seoulDeadline} from '../assets/subsites/deadline-date.mjs';
+for(const [date,month,days,nextMonth] of [['2026-12-07T00:00:00+09:00',12,24,1],['2026-12-08T00:00:00+09:00',12,23,1],['2026-12-31T23:59:59+09:00',12,0,1],['2027-01-01T00:00:00+09:00',1,30,2],['2028-02-01T00:00:00+09:00',2,28,3]]){const d=seoulDeadline(new Date(date));assert.equal(d.month,month);assert.equal(d.days,days);assert.equal(d.nextMonth,nextMonth)}console.log('PASS: Seoul dates, midnight rollover, leap year');
