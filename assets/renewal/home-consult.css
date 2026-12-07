@@ -1,16 +1,53 @@
 #why { padding-top: 0; }
 .why-story {
+  --scene-height: 100vh;
+  --scene-height: 100svh;
   display: grid;
-  align-items: center;
-  min-height: clamp(390px, 48vw, 630px);
-  padding: 70px 0;
+  isolation: isolate;
+  background-color: #080f19;
   color: white;
   text-align: center;
-  background: linear-gradient(90deg, #07121fe8, #07121fb8 55%, #07121f9c), url("../hero/city-poster.webp") center 58% / cover;
 }
-.why-story p { margin: 0 0 34px; color: #a5d7ff; font-size: 17px; font-weight: 700; }
-#why .why-story h2 { margin: 0; color: white; font-size: clamp(36px, 5.6vw, 82px); line-height: 1.14; letter-spacing: -.055em; }
-.why-story .wrap > div { margin-top: 26px; line-height: 1.85; color: #e1e9f2; word-break: keep-all; }
+.why-backdrop, .why-lines { grid-area: 1 / 1; }
+.why-backdrop {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: var(--scene-height);
+  background: linear-gradient(100deg, #050b15ed, #071221b5 58%, #091322a8),
+              url("../hero/city-poster.webp") center 58% / cover no-repeat;
+}
+.why-lines { position: relative; }
+.why-frame {
+  position: relative;
+  display: grid;
+  place-content: center;
+  min-height: var(--scene-height);
+  padding: 112px 22px;
+}
+#why .why-frame h2, #why .why-frame > p:not(.why-kicker) {
+  margin: 0;
+  color: white;
+  font-size: clamp(32px, 5.4vw, 80px);
+  font-weight: 750;
+  letter-spacing: -.055em;
+  line-height: 1.22;
+  word-break: keep-all;
+}
+.why-kicker {
+  position: absolute;
+  inset: max(100px, 20%) 0 auto;
+  margin: 0;
+  color: #94ceff;
+  font-size: clamp(15px, 1.4vw, 20px);
+  font-weight: 650;
+}
+@media (prefers-reduced-motion: reduce), (max-height: 450px) {
+  .why-backdrop { position: static; align-self: stretch; height: auto; }
+  .why-lines { padding: 64px 0; }
+  .why-frame { min-height: 0; padding: 24px 20px; }
+  .why-kicker { position: static; margin-bottom: 20px; }
+}
 #medical-check { background: #edf4ef; color: #183a31; padding: clamp(64px, 8vw, 120px) 0; }
 #medical-check h2 { margin: 16px 0 20px; line-height: 1.18; word-break: keep-all; }
 #medical-check p { max-width: 42em; line-height: 1.8; word-break: keep-all; }
@@ -58,5 +95,5 @@ main .sec-desc p + p, .philo-body p + p { margin-top: .65em; }
   .consult-bar button { min-width: 24px; margin: 0; color: white; }
   .consult-date { font-size: 11px; padding: 4px 9px; }
   .consult-open .rail { bottom: 124px; }
-  .why-story .wrap > div { font-size: 15px; }
+
 }
