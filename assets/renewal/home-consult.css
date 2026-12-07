@@ -1,0 +1,62 @@
+#why { padding-top: 0; }
+.why-story {
+  display: grid;
+  align-items: center;
+  min-height: clamp(390px, 48vw, 630px);
+  padding: 70px 0;
+  color: white;
+  text-align: center;
+  background: linear-gradient(90deg, #07121fe8, #07121fb8 55%, #07121f9c), url("../hero/city-poster.webp") center 58% / cover;
+}
+.why-story p { margin: 0 0 34px; color: #a5d7ff; font-size: 17px; font-weight: 700; }
+#why .why-story h2 { margin: 0; color: white; font-size: clamp(36px, 5.6vw, 82px); line-height: 1.14; letter-spacing: -.055em; }
+.why-story .wrap > div { margin-top: 26px; line-height: 1.85; color: #e1e9f2; word-break: keep-all; }
+#medical-check { background: #edf4ef; color: #183a31; padding: clamp(64px, 8vw, 120px) 0; }
+#medical-check h2 { margin: 16px 0 20px; line-height: 1.18; word-break: keep-all; }
+#medical-check p { max-width: 42em; line-height: 1.8; word-break: keep-all; }
+.check-intro { font-size: clamp(16px, 1.5vw, 20px); }
+.check-privacy { margin: 20px 0 12px; font-size: 14px; color: #375b50; }
+.check-link { display: inline-flex; align-items: center; gap: 18px; background: #196957; color: white; padding: 14px 23px; border-radius: 8px; font-weight: 700; }
+.check-note { margin-top: 20px; font-size: 13px; color: #486158; }
+main .sec-desc p + p, .philo-body p + p { margin-top: .65em; }
+
+.consult-bar {
+  position: fixed;
+  z-index: 97;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(1180px, calc(100% - 40px));
+  display: flex;
+  gap: clamp(12px, 2vw, 32px);
+  align-items: center;
+  border-radius: 16px;
+  color: #191c22;
+  background: #e9e9ed;
+  box-shadow: 0 8px 36px #09172b35;
+  word-break: keep-all;
+}
+.consult-bar[hidden] { display: none; }
+.consult-date { position: absolute; bottom: calc(100% + 12px); right: 12px; padding: 8px 14px; border: 1px solid #d2d6de; background: white; border-radius: 7px; font-size: 13px; color: #374455; }
+.consult-date::after { content: ""; position: absolute; right: 30px; bottom: -5px; width: 8px; height: 8px; background: white; border: solid #d2d6de; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.consult-label { align-self: stretch; display: grid; align-content: center; padding: 20px clamp(14px, 2.5vw, 36px); background: #10224c; color: white; font-size: clamp(16px, 2vw, 24px); border-radius: 16px 0 0 16px; }
+.consult-count { display: inline-flex; gap: 4px; align-items: center; font-weight: 750; font-size: 23px; white-space: nowrap; }
+.consult-count b { display: grid; place-items: center; width: 1.27em; height: 1.6em; background: linear-gradient(#282931 50%, #31323b 50%); border-radius: 6px; font-size: clamp(26px, 3vw, 39px); font-variant-numeric: tabular-nums; color: white; }
+.consult-next { max-width: 16em; line-height: 1.55; color: #505562; font-size: 14px; }
+.consult-bar a { margin: 12px 0 12px auto; white-space: nowrap; background: #090e19; color: white; font-weight: 750; padding: 14px clamp(14px, 3vw, 42px); border-radius: 10px; }
+.consult-bar button { margin-left: -10px; margin-right: 4px; min-width: 40px; min-height: 44px; background: transparent; border: 0; font-size: 20px; cursor: pointer; color: #4f5361; }
+.consult-open { padding-bottom: 140px; }
+.consult-open .rail { bottom: 150px; }
+.consult-open .cs-toast { visibility: hidden; pointer-events: none; }
+@media (max-width: 760px) {
+  .consult-bar { width: calc(100% - 16px); bottom: max(8px, env(safe-area-inset-bottom)); gap: 7px; padding: 9px 6px 9px 10px; flex-wrap: wrap; background: #10224c; color: white; }
+  .consult-label { padding: 0; font-size: clamp(12px, 3.2vw, 16px); }
+  .consult-count { gap: 2px; font-size: 14px; }
+  .consult-count b { font-size: 18px; }
+  .consult-next { order: 5; flex-basis: 100%; max-width: none; color: #d2dfef; font-size: 11px; }
+  .consult-bar a { margin: 0 0 0 auto; background: white; color: #10224c; padding: 9px; font-size: 13px; }
+  .consult-bar button { min-width: 24px; margin: 0; color: white; }
+  .consult-date { font-size: 11px; padding: 4px 9px; }
+  .consult-open .rail { bottom: 124px; }
+  .why-story .wrap > div { font-size: 15px; }
+}

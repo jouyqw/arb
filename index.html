@@ -987,6 +987,8 @@
   <script src="/assets/renewal/site.js?v=20260910-2" defer></script>
   <script src="/assets/renewal/comparison.js?v=20260910-2" defer></script>
   <script src="/assets/renewal/depth.js?v=20260910-3" defer></script>
+  <link rel="stylesheet" href="/assets/renewal/home-consult.css">
+  <script defer src="/assets/renewal/home-consult.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">본문 바로가기</a>
@@ -1061,10 +1063,14 @@
 
   <!-- WHY -->
   <section id="why">
+    <header class="why-story">
+      <div class="wrap">
+        <p>왜 아비컴퍼니인가</p>
+        <h2>광고를 본 다음,<br>고객은 어디로 갈까요?</h2>
+        <div>검색 결과에서 홈페이지로, 홈페이지에서 상담으로.<br>아비컴퍼니는 고객이 다음 걸음을 내딛는 과정을 살핍니다.</div>
+      </div>
+    </header>
     <div class="wrap">
-      <div class="section-intro"><span class="sec-label">핵심 차별점</span>
-      <h2>왜 아비컴퍼니인가</h2>
-      <div class="sec-desc"><p>타 대행사와 근본적으로 다른 4가지.</p><p>비용 구조부터 기술 전략까지, 처음부터 다르게 설계되어 있습니다.</p></div></div>
       <div class="why-grid">
         <div class="why">
           <i>01</i>
@@ -2078,12 +2084,15 @@
   </section>
 
 
-  <section class="section" id="medical-check" style="padding:72px 0;background:#edf4ef;color:#122b29">
-    <div class="wrap"><span class="sec-label">MEDICAL AD COPY CHECK</span><h2>병원 광고 원고, 발행 전에 확인하세요.</h2>
-    <p>의료광고 검수기로 28개 유형의 검토 표현을 찾고, 이유와 수정 방향을 바로 확인하세요.</p>
-    <p>원고를 서버로 전송하지 않습니다. 무료 · 로그인 없이 이용</p>
-    <p><a href="/check/" style="display:inline-block;background:#196957;color:white;padding:14px 24px;border-radius:8px;text-decoration:none">의료광고 무료 검수하기 →</a></p>
-    <p style="font-size:13px">자동 단어 점검은 법률 자문이나 공식 심의가 아닙니다. 결과와 관계없이 최종 광고물 검토가 필요합니다.</p></div>
+  <section id="medical-check" aria-labelledby="check-title">
+    <div class="wrap">
+      <span class="sec-label">MEDICAL AD COPY CHECK</span>
+      <h2 id="check-title">병원 광고 원고,<br>발행 전에 확인하세요.</h2>
+      <p class="check-intro">검토가 필요한 표현을 28개 유형별로 찾아드립니다.<br>각 표현을 살펴봐야 하는 이유와 수정 방향을 확인하세요.</p>
+      <p class="check-privacy">무료 · 로그인 없이 이용 · 원고는 기기 안에서만 점검</p>
+      <a class="check-link" href="/check/">의료광고 무료 검수하기 <span aria-hidden="true">→</span></a>
+      <p class="check-note">자동 점검은 법률 자문이나 공식 심의를 대신하지 않습니다.<br>발행 전 최종 광고물을 검토해 주세요.</p>
+    </div>
   </section>
   <section id="columns">
     <div class="wrap">
@@ -2191,6 +2200,14 @@
   </div>
 </footer>
 
+<aside class="consult-bar" aria-label="이번 달 착수 상담" hidden>
+  <span class="consult-date"></span>
+  <strong class="consult-label"></strong>
+  <span class="consult-count" role="img"><span aria-hidden="true">D-</span><b aria-hidden="true"></b><b aria-hidden="true"></b></span>
+  <span class="consult-next"></span>
+  <a href="#contact">상담 예약 <span aria-hidden="true">→</span></a>
+  <button type="button" aria-label="상담 마감 안내 닫기">×</button>
+</aside>
 <div class="rail" aria-label="빠른 상담">
   <a class="r-kakao" href="https://pf.kakao.com/_wxjxiSX/chat" target="_blank" rel="noopener" aria-label="카카오톡 상담">
     <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#191919" d="M12 3C6.9 3 2.8 6.2 2.8 10.2c0 2.5 1.7 4.8 4.2 6.1l-1 3.6c-.1.3.3.6.5.4l4.2-2.8c.4 0 .8.1 1.3.1 5.1 0 9.2-3.2 9.2-7.3S17.1 3 12 3z"/></svg>
