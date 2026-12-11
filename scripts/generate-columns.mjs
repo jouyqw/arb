@@ -1,5 +1,6 @@
 import { assertServiceCopy } from './check-service-copy.mjs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -104,6 +105,39 @@ const renderInline = (value = '') => esc(value)
   // 문단 안의 줄바꿈은 "문장을 끊어 보여 달라"는 뜻이다. 모바일에서 이게 가독성을 가른다.
   // 문단 자체는 한 덩어리로 두고 보이는 줄만 나눈다.
   .replace(/\n+/g, '<br>');
+
+/* 2026-12-11 온마연구소 양식에 맞춘다 — 머리 이미지와 목차.
+ *
+ * 그쪽 글은 머리 이미지(제목 그대로 alt) → 번호 목차 → 도입 → 본문 사진 →
+ * 정보 그래픽 순으로 간다. AI 검색이 글 구조를 먼저 읽고, alt 로 그림을 읽는다.
+ *
+ * 기존 글은 이미지가 없으니 머리 이미지가 안 붙는다. 있는 글만 붙는다.
+ * 목차는 h2 가 셋 이상일 때만 넣는다. 둘뿐이면 목차가 더 번잡하다. */
+const heroFigure = (post) => {
+  const file = `assets/columns/${post.slug}.jpg`;
+  if (!existsSync(path.join(root, file))) return '';
+  return `<figure class="hero-figure">
+        <img src="../../${file}" alt="${esc(post.title)}" width="1200" height="675" loading="eager" />
+      </figure>`;
+};
+
+/* 새 양식은 이 날짜부터 쓴 글에만 붙인다.
+ * 기존 글을 건드리지 말라는 요청이 있었다. 목차가 좋아 보여도
+ * 이미 색인된 글의 구조를 한꺼번에 바꾸면 그 자체가 변수가 된다. */
+// 12/11 자 글은 아직 큐에 있어 발행 전이다. 그래서 기존 글이 아니다.
+const NEW_FORMAT_FROM = '2026-12-11';
+
+const tocList = (post) => {
+  if (String(post.datePublished || '') < NEW_FORMAT_FROM) return '';
+  const heads = (post.body || [])
+    .filter((b) => b?.type === 'heading' && b.text)
+    .map((b) => b.text);
+  if (heads.length < 3) return '';
+  return `<nav class="toc" aria-label="이 글의 차례">
+        <strong>이 글에서 확인할 것</strong>
+        <ol>${heads.map((h) => `<li>${esc(h)}</li>`).join('')}</ol>
+      </nav>`;
+};
 
 const renderBlock = (block) => {
   if (typeof block === 'string') return `<p>${renderInline(block)}</p>`;
@@ -370,7 +404,8 @@ const articleTemplate = (post) => {
       <span>수정일 ${esc(post.dateModified)}</span>
     </div>
     <article>
-      ${post.body.map(renderBlock).join('\n      ')}
+      ${[heroFigure(post), tocList(post), ...post.body.map(renderBlock)].filter(Boolean).join(`
+      `)}
     </article>
     ${hubSection}
     ${relatedSection}

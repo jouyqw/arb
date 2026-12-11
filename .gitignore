@@ -14,3 +14,4 @@ content/retrofit/
 notindexed.txt
 scripts/_*
 tmp_*
+assets/_gen/
