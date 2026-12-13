@@ -563,16 +563,15 @@ fs.writeFileSync(LOCK, stamp());
 const targets = free.slice(0, Math.min(need, free.length));
 const base = lastAt > TODAY ? lastAt : TODAY;
 
-// 평일에만 하루 2편. 주말 발행은 사람이 안 보는데 소비만 된다.
+// 주말을 포함해 매일 두 편을 배정합니다.
 const PER_DAY = 2;
-const isWeekend = (iso) => [0, 6].includes(new Date(`${iso}T00:00:00Z`).getUTCDay());
-const nextWeekday = (iso) => { let d = addDays(iso, 1); while (isWeekend(d)) d = addDays(d, 1); return d; };
+const nextCalendarDay = (iso) => addDays(iso, 1);
 
 const plan = [];
 let day = base;
 let slotsToday = 0;
 for (const t of targets) {
-  if (slotsToday === 0 || slotsToday >= PER_DAY) { day = nextWeekday(day); slotsToday = 0; }
+  if (slotsToday === 0 || slotsToday >= PER_DAY) { day = nextCalendarDay(day); slotsToday = 0; }
   slotsToday += 1;
   plan.push({ topic: t, date: day });
 }
