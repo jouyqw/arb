@@ -114,6 +114,10 @@ const renderInline = (value = '') => esc(value)
  * 기존 글은 이미지가 없으니 머리 이미지가 안 붙는다. 있는 글만 붙는다.
  * 목차는 h2 가 셋 이상일 때만 넣는다. 둘뿐이면 목차가 더 번잡하다. */
 const heroFigure = (post) => {
+  if (post.editorialFigure) {
+    const { src, alt } = post.editorialFigure;
+    return '<figure><img src="' + esc(src) + '" alt="' + esc(alt) + '" width="1254" height="1254" style="display:block;width:100%;height:auto" /></figure>';
+  }
   const file = `assets/columns/${post.slug}.jpg`;
   if (!existsSync(path.join(root, file))) return '';
   return `<figure class="hero-figure">
