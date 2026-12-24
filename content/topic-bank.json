@@ -867,6 +867,114 @@
       "category": "업종별 마케팅",
       "keyword": "법무법인홈페이지 (월 260회)",
       "angle": "변호사법 광고규정 안에서 쓸 수 있는 표현과 못 쓰는 표현. 성공사례를 올리는 선."
+    },
+    {
+      "slug": "naver-blog-vs-place-priority",
+      "category": "검색 노출",
+      "keyword": "네이버블로그 (검색량 미확인)",
+      "angle": "블로그와 플레이스 중 어디부터 손봐야 하는지. 업종별로 순서가 갈리는 이유와, 블로그를 안 해도 되는 경우."
+    },
+    {
+      "slug": "naver-blog-posting-rhythm",
+      "category": "검색 노출",
+      "keyword": "블로그 운영 주기 (검색량 미확인)",
+      "angle": "주 몇 편이 적당한지. 매일 쓰다 멈추는 것과 주 2편을 반년 가는 것의 결과 차이."
+    },
+    {
+      "slug": "kakao-channel-for-shop",
+      "category": "업종별 마케팅",
+      "keyword": "카카오톡채널 (검색량 미확인)",
+      "angle": "채널을 열면 뭐가 달라지나. 친구 수보다 중요한 것과 메시지 비용이 드는 지점."
+    },
+    {
+      "slug": "customer-sms-vs-kakao",
+      "category": "업종별 마케팅",
+      "keyword": "문자 발송 (검색량 미확인)",
+      "angle": "문자와 알림톡 중 어느 쪽으로 보낼지. 광고성 표기와 수신거부를 안 넣으면 생기는 문제."
+    },
+    {
+      "slug": "review-collection-method",
+      "category": "검색 노출",
+      "keyword": "리뷰 모으기 (검색량 미확인)",
+      "angle": "리뷰를 부탁하는 시점과 방법. 대가를 주면 걸리는 선."
+    },
+    {
+      "slug": "bad-review-response",
+      "category": "검색 노출",
+      "keyword": "악성 리뷰 (검색량 미확인)",
+      "angle": "나쁜 리뷰에 답글을 달지 말지. 삭제가 되는 경우와 안 되는 경우."
+    },
+    {
+      "slug": "google-business-profile-setup",
+      "category": "검색 노출",
+      "keyword": "구글 비즈니스 프로필 (검색량 미확인)",
+      "angle": "네이버만 하면 놓치는 것. 지도에 안 뜰 때 먼저 볼 자리."
+    },
+    {
+      "slug": "repeat-customer-structure",
+      "category": "전환 설계",
+      "keyword": "재방문 (검색량 미확인)",
+      "angle": "신규만 쫓다 단골을 잃는 구조. 한 번 온 손님을 다시 부르는 비용이 훨씬 싸다."
+    },
+    {
+      "slug": "coupon-event-design",
+      "category": "전환 설계",
+      "keyword": "쿠폰·이벤트 (검색량 미확인)",
+      "angle": "할인 이벤트가 매출을 깎는 경우. 기간과 조건을 어떻게 잡아야 손해가 안 나는지."
+    },
+    {
+      "slug": "delivery-app-vs-own-order",
+      "category": "업종별 마케팅",
+      "keyword": "배달앱 수수료 (검색량 미확인)",
+      "angle": "배달앱과 자체 주문을 같이 쓸 때 가격을 어떻게 맞추는지."
+    },
+    {
+      "slug": "daangn-business-profile",
+      "category": "업종별 마케팅",
+      "keyword": "당근 비즈프로필 (검색량 미확인)",
+      "angle": "동네 가게가 당근에서 받을 수 있는 것과 광고 제재에 걸리는 표현."
+    },
+    {
+      "slug": "tax-invoice-for-marketing",
+      "category": "업체 선택·비용",
+      "keyword": "세금계산서 (검색량 미확인)",
+      "angle": "마케팅 비용을 쓸 때 받아 둬야 할 서류. 부가세와 비용 처리."
+    },
+    {
+      "slug": "agency-contract-exit-clause",
+      "category": "업체 선택·비용",
+      "keyword": "대행 해지 (검색량 미확인)",
+      "angle": "계약을 끝낼 때 돌려받아야 하는 것 — 계정·원고·사진·도메인."
+    },
+    {
+      "slug": "marketing-budget-first-year",
+      "category": "업체 선택·비용",
+      "keyword": "마케팅 예산 (검색량 미확인)",
+      "angle": "개업 첫해 예산을 어디에 얼마나. 안 써도 되는 곳과 꼭 써야 하는 곳."
+    },
+    {
+      "slug": "before-after-photo-rules",
+      "category": "업종별 마케팅",
+      "keyword": "전후 사진 (검색량 미확인)",
+      "angle": "시술·시공 전후 사진을 올릴 때 업종별로 걸리는 규정."
+    },
+    {
+      "slug": "store-photo-what-matters",
+      "category": "업종별 마케팅",
+      "keyword": "매장 사진 (검색량 미확인)",
+      "angle": "손님이 실제로 보는 사진과 사장님이 올리고 싶은 사진의 차이."
+    },
+    {
+      "slug": "phone-vs-online-inquiry",
+      "category": "전환 설계",
+      "keyword": "문의 경로 (검색량 미확인)",
+      "angle": "전화가 편한 손님과 글이 편한 손님. 둘 다 받으려면 무엇을 어디에 두나."
+    },
+    {
+      "slug": "opening-day-marketing-order",
+      "category": "업종별 마케팅",
+      "keyword": "개업 준비 (검색량 미확인)",
+      "angle": "오픈 전 한 달 동안 할 일의 순서. 간판보다 먼저인 것."
     }
   ]
 }
