@@ -1,9 +1,10 @@
+import {readIndustryQueue} from './read-industry-queue.mjs';
 import fs from 'node:fs';
 import {articles} from '../lib/subsites/articles.mjs';
 const day = new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const queue = 'content/industry-queue';
 fs.mkdirSync(queue,{recursive:true});
-const pending=fs.readdirSync(queue).filter(f=>f.endsWith('.json')).sort().map(file=>({file,...JSON.parse(fs.readFileSync(`${queue}/${file}`,'utf8'))}));
+const pending = readIndustryQueue(queue);
 let count=0;const missing=[];
 for(const site of Object.keys(articles)){
  const today=articles[site].filter(a=>a.datePublished===day).length;

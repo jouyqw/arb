@@ -1,3 +1,4 @@
+import {readIndustryQueue} from './read-industry-queue.mjs';
 import fs from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {articles} from '../lib/subsites/articles.mjs';
@@ -5,7 +6,7 @@ const cli='C:/Users/c/AppData/Local/Microsoft/WinGet/Packages/Anthropic.ClaudeCo
 if(!fs.existsSync(cli))throw Error('Existing Claude CLI unavailable');
 const dir='content/industry-queue';fs.mkdirSync(dir,{recursive:true});
 const day=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Seoul'});
-const all=fs.readdirSync(dir).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(`${dir}/${f}`,'utf8')));
+const all = readIndustryQueue(dir);
 for(const site of Object.keys(articles)){
  const queued=all.filter(x=>x.site===site&&!articles[site].some(a=>a.slug===x.article?.slug));
  if(queued.length>=4)continue;
