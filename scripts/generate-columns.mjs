@@ -61,11 +61,29 @@ const hubsForColumn = (post) => {
   return (categoryServices[post.category] || []).map((slug) => serviceBySlug.get(slug));
 };
 
-// 같은 분야 칼럼을 최신순으로 골라 서로 잇는다. 자기 자신은 뺀다.
-const relatedColumnsFor = (post, limit = 4) => [...columns]
-  .filter((other) => other.slug !== post.slug && other.category === post.category)
-  .sort((a, b) => b.datePublished.localeCompare(a.datePublished) || a.slug.localeCompare(b.slug))
-  .slice(0, limit);
+/* 같은 분야 칼럼을 서로 잇는다. 자기 자신은 뺀다.
+ *
+ * 2026-12-28 고쳤다. 전에는 "같은 분야 최신 4편" 을 골랐는데,
+ * 그러면 한 분야의 글 전부가 **같은 4편**만 가리킨다.
+ * 받는 쪽이 없는 글은 들어오는 링크가 목록 한 줄뿐이고,
+ * 그런 글이 230편 중 182편(76%)이었다. 구글은 그런 장을 거의 안 긁는다 —
+ * 실제로 28일 노출이 36회였다. 울산은 같은 기간 3,050회였고,
+ * 거기는 들어오는 링크 중앙값이 4였다.
+ *
+ * 그래서 최신 4편이 아니라 **제 뒤에 오는 4편**을 가리키게 돌린다.
+ * 고리처럼 이어지니 모든 글이 정확히 4개씩 받는다. 받는 글이 안 생기는 일이 없다. */
+const relatedColumnsFor = (post, limit = 4) => {
+  const group = [...columns]
+    .filter((other) => other.category === post.category)
+    .sort((a, b) => b.datePublished.localeCompare(a.datePublished) || a.slug.localeCompare(b.slug));
+  const at = group.findIndex((other) => other.slug === post.slug);
+  if (at < 0 || group.length < 2) return [];
+  const out = [];
+  for (let step = 1; step <= limit && step < group.length; step += 1) {
+    out.push(group[(at + step) % group.length]);
+  }
+  return out;
+};
 
 // 카카오톡 채널과 당근 비즈프로필이 홈 푸터에서만 링크되고 있었다.
 // 그 두 프로필로 가는 경로가 사이트 전체에 하나뿐이면 크롤러가 잘 안 간다.
