@@ -11,6 +11,78 @@
   ],
   "topics": [
     {
+      "slug": "homepage-quote-comparison",
+      "category": "홈페이지 제작·전환",
+      "keyword": "홈페이지 견적 비교",
+      "angle": "견적서 세 장을 같은 자로 비교하는 법. 페이지 수·기능·원고·사진·유지보수가 어디에 숨어 있는지, 싸 보이는 견적에서 빠진 항목."
+    },
+    {
+      "slug": "homepage-template-vs-custom",
+      "category": "홈페이지 제작·전환",
+      "keyword": "템플릿 홈페이지",
+      "angle": "템플릿과 맞춤 제작의 차이를 비용이 아니라 나중에 고칠 때 드는 돈으로 비교. 업종별로 템플릿이 충분한 경우와 아닌 경우."
+    },
+    {
+      "slug": "homepage-production-period",
+      "category": "홈페이지 제작·전환",
+      "keyword": "홈페이지 제작 기간",
+      "angle": "계약부터 오픈까지 실제로 걸리는 기간과, 늘어지는 지점 셋. 사장님 쪽 자료가 늦어지는 경우가 가장 많다는 점."
+    },
+    {
+      "slug": "homepage-cms-admin",
+      "category": "홈페이지 제작·전환",
+      "keyword": "홈페이지 관리자",
+      "angle": "글·사진을 직접 바꿀 수 있는 관리자 화면이 있는지. 없으면 매번 업체에 맡겨야 하고 그게 유지비가 된다."
+    },
+    {
+      "slug": "homepage-seo-basic-setting",
+      "category": "홈페이지 제작·전환",
+      "keyword": "홈페이지 검색 등록",
+      "angle": "오픈 직후 해야 할 등록: 서치콘솔·서치어드바이저·사이트맵·소유 확인. 이걸 안 하면 몇 달 동안 검색에 안 뜬다."
+    },
+    {
+      "slug": "homepage-reservation-system",
+      "category": "홈페이지 제작·전환",
+      "keyword": "예약 기능 홈페이지",
+      "angle": "네이버 예약과 자체 예약 중 무엇을 붙일지. 업종별 노쇼·알림·결제 연동에서 갈리는 지점."
+    },
+    {
+      "slug": "homepage-multilingual",
+      "category": "홈페이지 제작·전환",
+      "keyword": "다국어 홈페이지",
+      "angle": "외국인 고객이 있을 때 번역기 버튼과 별도 페이지의 차이. 검색에 걸리는 쪽은 후자다."
+    },
+    {
+      "slug": "homepage-portfolio-page",
+      "category": "홈페이지 제작·전환",
+      "keyword": "포트폴리오 페이지",
+      "angle": "사례 페이지를 사진 모음이 아니라 문제-작업-결과로 쓰는 법. 검색과 문의 양쪽에 걸리는 구조."
+    },
+    {
+      "slug": "homepage-copywriting-first-screen",
+      "category": "홈페이지 제작·전환",
+      "keyword": "홈페이지 첫 화면 문구",
+      "angle": "첫 화면 한 줄을 회사 소개가 아니라 고객의 질문에 대한 답으로 쓰는 법. 예시 문구 전후 비교."
+    },
+    {
+      "slug": "homepage-privacy-policy",
+      "category": "홈페이지 제작·전환",
+      "keyword": "개인정보처리방침",
+      "angle": "문의 양식이 있으면 반드시 있어야 하는 문서. 빠졌을 때의 과태료와, 업종별로 넣어야 하는 항목."
+    },
+    {
+      "slug": "homepage-analytics-setup",
+      "category": "홈페이지 제작·전환",
+      "keyword": "홈페이지 방문자 분석",
+      "angle": "방문자 수보다 먼저 볼 숫자: 전화 버튼 클릭·문의 제출. 무료 도구로 설정하는 순서."
+    },
+    {
+      "slug": "homepage-small-business-budget",
+      "category": "홈페이지 제작·전환",
+      "keyword": "소상공인 홈페이지 비용",
+      "angle": "예산 100만·300만·500만 원대에서 각각 무엇을 기대할 수 있는지. 지원사업으로 받을 수 있는 범위."
+    },
+    {
       "slug": "homepage-renewal-timing",
       "category": "홈페이지 제작·전환",
       "keyword": "홈페이지 리뉴얼 시기",
